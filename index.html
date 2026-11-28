@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+    --primary:#4A90E2;
+    --bg:#f9fafb;
+    --text:#333;
+    --radius:8px;
+}
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+header{
+    background:var(--primary);
+    color:#fff;
+    padding:1.5rem 1rem;
+    text-align:center;
+}
+header h1{
+    margin:0;
+    font-size:2rem;
+}
+main{
+    flex:1;
+    max-width:800px;
+    margin:2rem auto;
+    padding:0 1rem;
+}
+section{
+    background:#fff;
+    border-radius:var(--radius);
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    padding:1.5rem;
+    margin-bottom:1.5rem;
+}
+button{
+    background:var(--primary);
+    color:#fff;
+    border:none;
+    border-radius:var(--radius);
+    padding:.6rem 1.2rem;
+    cursor:pointer;
+    font-size:1rem;
+}
+button:hover{
+    background:#357ABD;
+}
+textarea{
+    width:100%;
+    min-height:120px;
+    border:1px solid #ccc;
+    border-radius:var(--radius);
+    padding:.5rem;
+    font-size:1rem;
+    resize:vertical;
+}
+.result{
+    margin-top:1rem;
+    padding:.8rem;
+    background:#f0f4f8;
+    border-left:4px solid var(--primary);
+    border-radius:var(--radius);
+    white-space:pre-wrap;
+}
+@media (max-width:600px){
+    header h1{font-size:1.5rem;}
+}
+</style>
+<title>NoteNest – Voice Note AI with Semantic Search for Students</title>
+<meta name="description" content="NoteNest lets students and knowledge workers capture voice notes, auto‑categorize them with an LLM, and instantly find info via semantic, interconnected search.">
+<meta property="og:title" content="NoteNest – Voice Note AI with Semantic Search for Students">
+<meta property="og:description" content="NoteNest lets students and knowledge workers capture voice notes, auto‑categorize them with an LLM, and instantly find info via semantic, interconnected search.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NoteNest – Voice Note AI with Semantic Search for Students">
+<meta name="twitter:description" content="NoteNest lets students and knowledge workers capture voice notes, auto‑categorize them with an LLM, and instantly find info via semantic, interconnected search.">
+<link rel="canonical" href="https://achahboune.github.io/notenest/">
+<meta property="og:url" content="https://achahboune.github.io/notenest/">
+</head>
+<body>
+<header>
+    <h1>NoteNest</h1>
+</header>
+<main>
+    <section>
+        <h2>Try the demo</h2>
+        <p>Enter a short voice note (simulated) and see how NoteNest categorizes and creates a connected summary.</p>
+        <textarea id="input" placeholder="e.g., Explain the concept of photosynthesis and its importance for plants."></textarea>
+        <button id="processBtn">Process Note</button>
+        <div id="output" class="result" style="display:none;"></div>
+    </section>
+    <section>
+        <h2>Why NoteNest?</h2>
+        <ul>
+            <li>Capture voice notes instantly.</li>
+            <li>AI categorization and semantic search.</li>
+            <li>Connected summaries for quick retrieval.</li>
+            <li>Designed for students and knowledge workers.</li>
+        </ul>
+    </section>
+</main>
+<script>
+document.getElementById('processBtn').addEventListener('click',function(){
+    const text=document.getElementById('input').value.trim();
+    if(!text){
+        alert('Please enter a note.');
+        return;
+    }
+    // Simple mock AI processing
+    const categories = ['Study', 'Research', 'Personal', 'Work'];
+    const chosen = categories[Math.floor(Math.random()*categories.length)];
+    const summary = `Category: ${chosen}\nSummary: ${text.split('.').slice(0,2).join('.').trim()}.`;
+    const output=document.getElementById('output');
+    output.textContent=summary;
+    output.style.display='block';
+});
+</script>
+</body>
+</html>
